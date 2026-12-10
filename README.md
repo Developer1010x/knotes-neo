@@ -1,17 +1,16 @@
 # KnotesNeo
 
-[![CI](https://github.com/Developer1010x/knotesneo/actions/workflows/ci.yml/badge.svg)](https://github.com/Developer1010x/knotesneo/actions/workflows/ci.yml) [![Link check](https://github.com/Developer1010x/knotesneo/actions/workflows/link-check.yml/badge.svg)](https://github.com/Developer1010x/knotesneo/actions/workflows/link-check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-2EA44F)](LICENSE) ![TypeScript: site](https://img.shields.io/badge/TypeScript-site-3178C6?logo=typescript&logoColor=white)
+[![CI](https://github.com/Developer1010x/knotes-neo/actions/workflows/ci.yml/badge.svg)](https://github.com/Developer1010x/knotes-neo/actions/workflows/ci.yml) [![Link check](https://github.com/Developer1010x/knotes-neo/actions/workflows/link-check.yml/badge.svg)](https://github.com/Developer1010x/knotes-neo/actions/workflows/link-check.yml) [![License: MIT](https://img.shields.io/badge/License-MIT-2EA44F)](LICENSE) ![TypeScript: site](https://img.shields.io/badge/TypeScript-site-3178C6?logo=typescript&logoColor=white)
 
 Notes, lab manuals and previous-year question papers for RVCE — every
 department, year and semester in one place, and a pipeline that measures how
 fast that material is disappearing.
 
-**Site:** <https://developer1010x.github.io/KnotesCentral-Source-Code/> —
-a static export published by
-[`.github/workflows/deploy.yml`](.github/workflows/deploy.yml) on every push.
+**Site:** not published at present. [`.github/workflows/deploy.yml`](.github/workflows/deploy.yml)
+is set up to publish a static export to GitHub Pages on every push to `main`.
 
-**Contribute:** [add notes in about a minute](https://github.com/Developer1010x/knotesneo/issues/new?template=add-notes.yml)
-· [report a broken link](https://github.com/Developer1010x/knotesneo/issues/new?template=broken-link.yml)
+**Contribute:** [add notes in about a minute](https://github.com/Developer1010x/knotes-neo/issues/new?template=add-notes.yml)
+· [report a broken link](https://github.com/Developer1010x/knotes-neo/issues/new?template=broken-link.yml)
 · [CONTRIBUTING.md](CONTRIBUTING.md)
 
 ![The home page: 16 departments, 175 subjects, 202 resources](docs/screenshots/home-dark.png)
@@ -23,7 +22,7 @@ Google Drive folder they owned goes with it. The notes a batch collects are
 therefore gone about two years after they are collected — and the site linking
 to them has no way of knowing.
 
-**56 of the 190 links in this catalog (29%) are already confirmed dead, and 55
+**56 of the 190 links in this catalogue (29%) are already confirmed dead, and 55
 of 175 subjects have nothing working left at all.** Those numbers are measured,
 not estimated, they are on the site itself, and they are the reason the rest of
 this repository is shaped the way it is.
@@ -31,7 +30,7 @@ this repository is shaped the way it is.
 | | |
 |---|---|
 | ![The link rot report](docs/screenshots/rot-report.png) | ![Subjects with nothing left](docs/screenshots/gaps.png) |
-| [`/rot`](src/app/rot/page.tsx) — what the catalog is losing, and how fast | [`/gaps`](src/app/gaps/page.tsx) — subjects with nothing working, grouped by department |
+| [`/rot`](src/app/rot/page.tsx) — what the catalogue is losing, and how fast | [`/gaps`](src/app/gaps/page.tsx) — subjects with nothing working, grouped by department |
 
 ## The link-rot pipeline
 
@@ -51,7 +50,7 @@ scripts/check-links.mjs        weekly in CI (link-check.yml), and on demand
 anonymous request to a Drive folder shared only with RVCE accounts looks
 exactly like a request to a folder that was deleted: both answer with a sign-in
 wall. Get that wrong in either direction and the site either cries wolf about
-most of its own catalog, or never notices real losses.
+most of its own catalogue, or never notices real losses.
 
 So the checker never calls a Drive link dead on a sign-in page alone. That is
 recorded as `needs-auth` — the normal, healthy state for most of this material —
@@ -84,7 +83,7 @@ repositories do not), and which departments have been hollowed out.
   on your device, no account.
 - **Exam prep view** — a whole semester's material in one list, grouped by type.
 - **Installable** on Android/iOS, with offline browsing of pages you have seen.
-- **What's new** feed (plus [RSS](https://developer1010x.github.io/KnotesCentral-Source-Code/feed.xml)), dated automatically from git
+- **What's new** feed (plus RSS), dated automatically from git
   history.
 - [Light and dark themes](docs/screenshots/home-light.png), mobile-first
   layout, and every page prerendered as static HTML — 538 of them.
@@ -92,9 +91,9 @@ repositories do not), and which departments have been hollowed out.
 Most material lives in RVCE Workspace Drive, so you will usually need to be
 signed in with your college account.
 
-## How the catalog works
+## How the catalogue works
 
-The catalog is plain TypeScript data, not a database — one file per department:
+The catalogue is plain TypeScript data, not a database — one file per department:
 
 ```
 src/data/departments/<slug>.ts   one Department each, registered in index.ts
@@ -153,21 +152,21 @@ Next.js App Router + Tailwind, React 19, TypeScript strict. No backend, no
 database, no runtime dependencies beyond `next` and `react`.
 
 That is a deliberate trade. It buys free hosting, sub-second page loads, working
-offline, and a catalog a non-programmer can edit through GitHub's web UI with CI
+offline, and a catalogue a non-programmer can edit through GitHub's web UI with CI
 checking the result. It costs the ability to store anything: bookmarks and
 progress live in `localStorage`, and **the project cannot host material, only
 link to it** — which is exactly why link rot is the central problem here and not
 a footnote.
 
-- `src/data/` — the catalog (departments, contributors) and its types.
+- `src/data/` — the catalogue (departments, contributors) and its types.
 - `src/lib/` — lookups, search, link health, rot history, note metadata, theme.
 - `src/components/ui/` — the shared design-system pieces.
 - `src/app/` — routes; the dynamic ones prerender via `generateStaticParams`.
-- `scripts/` — build-time helpers: catalog validation, PWA icons, What's New
+- `scripts/` — build-time helpers: catalogue validation, PWA icons, What's New
   dates read from git history, and the link checker.
 - `tests/` — Vitest over the logic that is easy to break quietly: slug
   collisions, search ranking, cross-department subject matching, the palette's
-  paths, and the validator's regex parser (against fixture catalogs).
+  paths, and the validator's regex parser (against fixture catalogues).
 
 Colours are CSS custom properties in `src/app/globals.css`, exposed to Tailwind
 as semantic names (`bg-surface`, `text-muted`, `border-line`, `text-brand`).
@@ -175,11 +174,16 @@ Prefer those over raw palette classes so both themes stay correct.
 
 ## Credits
 
-- [Developer1010x](https://developer1010x.github.io/PORTFOLIO/) — V1 and the idea (S Prajwall N)
+- [Developer1010x](https://sprajwallnarayana.vercel.app) — V1 and the idea (S Prajwall N)
 - [KTS-o7](https://kts-o7.github.io) — refactoring and updates (Krishna Tejaswi)
-- Everyone on the [contributors page](https://developer1010x.github.io/KnotesCentral-Source-Code/contributors/)
+- Everyone on the [contributor list](src/data/contributors.ts)
 
 Previous versions and what changed: [HISTORY.md](HISTORY.md).
+
+## Documentation
+
+- [Requirements](docs/REQUIREMENTS.md)
+- [Design](docs/DESIGN.md)
 
 ---
 
